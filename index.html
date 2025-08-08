@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodShare | AI-Powered Food Redistribution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --secondary: #ff8f00;
+            --dark: #263238;
+            --light: #f5f5f5;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(46,125,50,0.9) 0%, rgba(106,170,108,0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1505576399279-565b52d4ac71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0 100px;
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+        }
+        
+        .ai-section {
+            background-color: #f8f9fa;
+            background-image: radial-gradient(circle at 10% 20%, rgba(46,125,50,0.05) 0%, rgba(46,125,50,0.05) 90%);
+        }
+        
+        .partner-logo {
+            height: 60px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+        
+        .partner-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+        
+        .stats-counter {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-share text-success"></i> FoodShare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ai">AI Tech</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#impact">Impact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3 my-2 my-lg-0">
+                        <a class="btn btn-outline-success" href="/login">Login</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-success" href="/register">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Fighting Hunger with AI-Powered Food Redistribution</h1>
+                    <p class="lead mb-4">Connecting surplus food from hotels with communities in need through intelligent matching technology.</p>
+                    <div class="d-flex flex-column flex-sm-row gap-3">
+                        <a href="/register-hotel" class="btn btn-light btn-lg px-4">I'm a Hotel</a>
+                        <a href="/register-ngo" class="btn btn-outline-light btn-lg px-4">I'm an NGO</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block">
+                    <img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Food sharing" class="img-fluid rounded-3 shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-4 bg-success text-white">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-md-3">
+                    <div class="stats-counter">1,250+</div>
+                    <p class="mb-0">Meals Shared Daily</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-counter">320+</div>
+                    <p class="mb-0">Partner Hotels</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-counter">180+</div>
+                    <p class="mb-0">NGO Partners</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-counter">95%</div>
+                    <p class="mb-0">Redistribution Efficiency</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="About FoodShare" class="img-fluid rounded-3 shadow">
+                </div>
+                <div class="col-lg-6">
+                    <span class="text-success fw-bold">ABOUT US</span>
+                    <h2 class="fw-bold mb-4">Transforming Surplus into Sustenance</h2>
+                    <p class="lead">FoodShare is a CSRBox initiative powered by IBM Cloud that bridges the gap between food surplus and food scarcity.</p>
+                    <p>Our platform leverages cutting-edge AI technology to ensure efficient, safe, and timely redistribution of excess food from hospitality establishments to underprivileged communities through verified NGO networks.</p>
+                    <div class="mt-4">
+                        <a href="#how-it-works" class="btn btn-success me-2">How It Works</a>
+                        <a href="#impact" class="btn btn-outline-success">See Our Impact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-success fw-bold">OUR PROCESS</span>
+                <h2 class="fw-bold">Simple, Efficient Food Redistribution</h2>
+                <p class="lead mx-auto" style="max-width: 700px;">From surplus to solution in three easy steps</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mx-auto">
+                                <i class="bi bi-upload"></i>
+                            </div>
+                            <h3 class="h4">1. Report Surplus</h3>
+                            <p>Hotels quickly report available surplus food through our mobile app or web portal. Our AI automatically categorizes and assesses food quality.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mx-auto">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <h3 class="h4">2. Smart Matching</h3>
+                            <p>Our algorithm matches food availability with nearby NGOs based on type, quantity, dietary needs, and transportation logistics.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mx-auto">
+                                <i class="bi bi-heart-fill"></i>
+                            </div>
+                            <h3 class="h4">3. Delivery & Impact</h3>
+                            <p>Verified partners collect and distribute food while our system tracks every meal to its final destination.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Section -->
+    <section id="ai" class="ai-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-success fw-bold">TECHNOLOGY</span>
+                <h2 class="fw-bold">Powered by IBM AI Solutions</h2>
+                <p class="lead mx-auto" style="max-width: 700px;">Harnessing artificial intelligence to maximize impact</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success bg-opacity-10 p-3 rounded me-3">
+                                    <i class="bi bi-camera-fill text-success fs-3"></i>
+                                </div>
+                                <h3 class="h4 mb-0">Visual Food Recognition</h3>
+                            </div>
+                            <p>Using IBM Watson Visual Recognition to automatically classify food type, estimate quantity, and assess quality from images submitted by hotels.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Identifies 150+ food categories</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Quality assessment with 92% accuracy</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Quantity estimation for portion planning</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success bg-opacity-10 p-3 rounded me-3">
+                                    <i class="bi bi-graph-up-arrow text-success fs-3"></i>
+                                </div>
+                                <h3 class="h4 mb-0">Demand Prediction</h3>
+                            </div>
+                            <p>IBM SPSS predictive analytics forecast food needs in different communities based on historical data, weather patterns, and local events.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Reduces food waste by 35%</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Optimizes collection routes</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Anticipates seasonal demand fluctuations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <span class="text-success fw-bold">OUR IMPACT</span>
+                    <h2 class="fw-bold mb-4">Creating Sustainable Change</h2>
+                    <div class="accordion" id="impactAccordion">
+                        <div class="accordion-item border-0 shadow-sm mb-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#impactOne">
+                                    <i class="bi bi-arrow-repeat text-success me-2"></i> Reducing Food Waste
+                                </button>
+                            </h3>
+                            <div id="impactOne" class="accordion-collapse collapse show" data-bs-parent="#impactAccordion">
+                                <div class="accordion-body">
+                                    Our partners have diverted over 2.8 million pounds of food from landfills since launch, significantly reducing methane emissions from food decomposition.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm mb-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#impactTwo">
+                                    <i class="bi bi-heart-fill text-success me-2"></i> Fighting Hunger
+                                </button>
+                            </h3>
+                            <div id="impactTwo" class="accordion-collapse collapse" data-bs-parent="#impactAccordion">
+                                <div class="accordion-body">
+                                    We've facilitated the distribution of over 4.5 million meals to food-insecure communities, with 72% being nutritious fruits, vegetables, and proteins.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#impactThree">
+                                    <i class="bi bi-building text-success me-2"></i> CSR Benefits
+                                </button>
+                            </h3>
+                            <div id="impactThree" class="accordion-collapse collapse" data-bs-parent="#impactAccordion">
+                                <div class="accordion-body">
+                                    Hotel partners report an average 22% improvement in their ESG scores and enhanced brand reputation through participation in our program.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="FoodShare impact" class="img-fluid rounded-3 shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-success fw-bold">TRUSTED BY</span>
+                <h2 class="fw-bold">Our Partners</h2>
+            </div>
+            
+            <div class="row justify-content-center g-4">
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" class="img-fluid partner-logo">
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                    <img src="https://csrbox.org/images/logo.png" alt="CSRBox" class="img-fluid partner-logo">
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Marriott_Logo.svg" alt="Marriott" class="img-fluid partner-logo">
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Accor_logo.svg" alt="Accor" class="img-fluid partner-logo">
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Feeding_America_logo.svg" alt="Feeding America" class="img-fluid partner-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-success text-white">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4">Ready to Make an Impact?</h2>
+            <p class="lead mb-5 mx-auto" style="max-width: 700px;">Join our network of hotels and NGOs working together to reduce waste and fight hunger in your community.</p>
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                <a href="/register-hotel" class="btn btn-light btn-lg px-4">Hotel Registration</a>
+                <a href="/register-ngo" class="btn btn-outline-light btn-lg px-4">NGO Registration</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4 p-md-5">
+                            <div class="text-center mb-5">
+                                <span class="text-success fw-bold">CONTACT US</span>
+                                <h2 class="fw-bold">Get In Touch</h2>
+                                <p>Have questions about how FoodShare works? Reach out to our team.</p>
+                            </div>
+                            
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="name" class="form-label">Your Name</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="subject" class="form-label">Subject</label>
+                                        <input type="text" class="form-control" id="subject" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="message" class="form-label">Message</label>
+                                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                                    </div>
+                                    <div class="col-12 text-center mt-4">
+                                        <button type="submit" class="btn btn-success btn-lg px-4">Send Message</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="h5 mb-3"><i class="bi bi-share text-success me-2"></i> FoodShare</h3>
+                    <p>A CSRBox initiative powered by IBM Cloud technologies, dedicated to reducing food waste and fighting hunger through intelligent redistribution.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h4 class="h6 mb-3">Quick Links</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#about" class="text-white text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="#features" class="text-white text-decoration-none">How It Works</a></li>
+                        <li class="mb-2"><a href="#ai" class="text-white text-decoration-none">Our Technology</a></li>
+                        <li class="mb-2"><a href="#impact" class="text-white text-decoration-none">Impact</a></li>
+                        <li><a href="#contact" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h4 class="h6 mb-3">Resources</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">For Hotels</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">For NGOs</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Food Safety Guidelines</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h4 class="h6 mb-3">Contact Info</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-geo-alt text-success me-2"></i> 123 Impact Way, Social City 10001</li>
+                        <li class="mb-2"><i class="bi bi-envelope text-success me-2"></i> info@foodshare.org</li>
+                        <li class="mb-2"><i class="bi bi-phone text-success me-2"></i> (123) 456-7890</li>
+                        <li><i class="bi bi-clock text-success me-2"></i> Mon-Fri: 9AM - 5PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2023 FoodShare. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">
+                        <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+                        <a href="#" class="text-white text-decoration-none">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple counter animation for stats
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.stats-counter');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const target = +counter.innerText.replace('+','');
+                const count = +counter.innerText.replace('+','');
+                const increment = target / speed;
+                
+                if(count > 0) {
+                    let start = 0;
+                    const updateCount = () => {
+                        start += increment;
+                        if(start < count) {
+                            counter.innerText = Math.ceil(start) + '+';
+                            setTimeout(updateCount, 1);
+                        } else {
+                            counter.innerText = count + '+';
+                        }
+                    };
+                    updateCount();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
